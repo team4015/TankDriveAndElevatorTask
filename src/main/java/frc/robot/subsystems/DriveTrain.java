@@ -10,6 +10,8 @@ import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj.motorcontrol.PWMSparkMax;
 import frc.robot.Constants;
 import frc.robot.commands.ExampleCommand;
+import frc.robot.RobotContainer;
+
 
 public class DriveTrain extends SubsystemBase {
 
@@ -24,28 +26,24 @@ public class DriveTrain extends SubsystemBase {
    */
 
 
-  //Once we figure out how to get the command declaration working in RobotContainer, just paste this in there and we should be good.
   public static final PWMSparkMax motor1 = new PWMSparkMax(Constants.portOne);
   public static final PWMSparkMax motor2 = new PWMSparkMax(Constants.portTwo);
-
   public XboxController controller = new XboxController(0);
   public static boolean leftBumper = false;
-  public static double yPos = 0;
-  public static double rightX = 0;
-  public static double leftX = 0;
   public static int motorTest = 2;
   public static PWMSparkMax testingMotor = new PWMSparkMax(motorTest);
 
+//Once we figure out how to get the command declaration working in RobotContainer, just paste this in there and we should be good. -Ryan
 public Command exampleMethodCommand() 
 {
     return runEnd(
         () -> {
-          yPos = controller.getRawAxis(Constants.yAxis);
-          rightX = controller.getRawAxis(Constants.rightXAxis);
-          leftX = controller.getRawAxis(Constants.leftXAxis);
-          motor1.set(yPos + rightX);
-          motor2.set(yPos + leftX);
-          System.out.println("Command is running!");
+          RobotContainer.yPos = controller.getRawAxis(Constants.yAxis);
+          RobotContainer.rightX = controller.getRawAxis(Constants.rightXAxis);
+          RobotContainer.leftX = controller.getRawAxis(Constants.leftXAxis);
+          motor1.set(RobotContainer.yPos + RobotContainer.rightX);
+          motor2.set(RobotContainer.yPos + RobotContainer.leftX);
+          System.out.println("Command is running!"); //Debug line. Ignore. Will remove when task is done. -Ryan
         },
         () -> 
         {
@@ -54,6 +52,7 @@ public Command exampleMethodCommand()
         }
     );
 }
+
 
 public Command motorTestChange()
 {
