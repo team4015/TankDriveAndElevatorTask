@@ -6,28 +6,46 @@ package frc.robot.subsystems;
 
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj.motorcontrol.PWMSparkMax;
 import frc.robot.Constants;
 import frc.robot.commands.ExampleCommand;
 
-public class ExampleSubsystem extends SubsystemBase {
+public class DriveTrain extends SubsystemBase {
+
+
   /** Creates a new ExampleSubsystem. */
-  public ExampleSubsystem() {}
+  public DriveTrain() {}
 
   /**
    * Example command factory method.
    *
    * @return a command
    */
+
+
+  //Once we figure out how to get the command declaration working in RobotContainer, just paste this in there and we should be good.
   public static final PWMSparkMax motor1 = new PWMSparkMax(Constants.portOne);
   public static final PWMSparkMax motor2 = new PWMSparkMax(Constants.portTwo);
 
-  public Command exampleMethodCommand() 
+  public XboxController controller = new XboxController(0);
+  public static boolean leftBumper = false;
+  public static double yPos = 0;
+  public static double rightX = 0;
+  public static double leftX = 0;
+  public static int motorTest = 2;
+  public static PWMSparkMax testingMotor = new PWMSparkMax(motorTest);
+
+public Command exampleMethodCommand() 
 {
     return runEnd(
         () -> {
-          motor1.set(ExampleCommand.yPos + ExampleCommand.rightX);
-          motor2.set(ExampleCommand.yPos + ExampleCommand.leftX);
+          yPos = controller.getRawAxis(Constants.yAxis);
+          rightX = controller.getRawAxis(Constants.rightXAxis);
+          leftX = controller.getRawAxis(Constants.leftXAxis);
+          motor1.set(yPos + rightX);
+          motor2.set(yPos + leftX);
+          System.out.println("Command is running!");
         },
         () -> 
         {
@@ -41,11 +59,11 @@ public Command motorTestChange()
 {
   return runOnce(
     () -> {
-      if (ExampleCommand.motorTest > 8)
+      if (motorTest > 8)
       {
-        ExampleCommand.motorTest = 0;
+        motorTest = 0;
       }
-      ExampleCommand.motorTest++;
+      motorTest++;
     }  
   );
 }
@@ -54,10 +72,10 @@ public Command motorTest()
 {
   return runEnd(
     () -> {
-    ExampleCommand.testingMotor.set(1);
+    testingMotor.set(1);
     } ,
     () -> {
-    ExampleCommand.testingMotor.set(0);
+    testingMotor.set(0);
     } 
   );
 }
@@ -79,5 +97,10 @@ public Command motorTest()
   @Override
   public void simulationPeriodic() {
     // This method will be called once per scheduler run during simulation
+  }
+
+  public void setDefaultCommand(DriveTrain driveTrain) {
+    // TODO Auto-generated method stub
+    throw new UnsupportedOperationException("Unimplemented method 'setDefaultCommand'");
   }
 }
