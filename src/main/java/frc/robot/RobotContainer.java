@@ -8,6 +8,7 @@ import frc.robot.Constants.OperatorConstants;
 import frc.robot.commands.Autos;
 import frc.robot.commands.ExampleCommand;
 import frc.robot.subsystems.DriveTrain;
+import frc.robot.subsystems.Elevator;
 
 import java.lang.ModuleLayer.Controller;
 
@@ -28,6 +29,7 @@ import edu.wpi.first.wpilibj2.command.button.Trigger;
 public class RobotContainer {
   // The robot's subsystems and commands are defined here...
   private final DriveTrain m_exampleSubsystem = new DriveTrain();
+  private final Elevator m_elevator = new Elevator();
 
   // Replace with CommandPS4Controller or CommandJoystick if needed
   private final CommandXboxController m_driverController =
@@ -58,9 +60,17 @@ public class RobotContainer {
     // Schedule `exampleMethodCommand` when the Xbox controller's B button is pressed,
     // cancelling on release.
     m_exampleSubsystem.setDefaultCommand(m_exampleSubsystem.exampleMethodCommand());
+    m_elevator.setDefaultCommand(m_exampleSubsystem.exampleMethodCommand());
     m_exampleSubsystem.exampleMethodCommand();
-    m_driverController.y().onTrue(m_exampleSubsystem.motorTestChange());
+
+    //m_driverController.y().onTrue(m_exampleSubsystem.motorTestChange());  nope - Boxe
     m_driverController.leftStick().whileTrue(m_exampleSubsystem.motorTest());
+
+    //set predetermined heights
+    m_driverController.a().onTrue(m_elevator.setHeight(Constants.AHeight));
+    m_driverController.b().onTrue(m_elevator.setHeight(Constants.BHeight));
+    m_driverController.x().onTrue(m_elevator.setHeight(Constants.XHeight));
+    m_driverController.y().onTrue(m_elevator.setHeight(Constants.YHeight));
   }
 
   /**

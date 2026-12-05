@@ -26,8 +26,10 @@ public class DriveTrain extends SubsystemBase {
    */
 
 
+  //I am not sure if this is the number of motors on the drivetrian, there might be more - Boxe
   public static final PWMSparkMax motor1 = new PWMSparkMax(Constants.portOne);
   public static final PWMSparkMax motor2 = new PWMSparkMax(Constants.portTwo);
+  
   public XboxController controller = new XboxController(0);
   public static boolean leftBumper = false;
   public static int motorTest = 2;

@@ -15,10 +15,24 @@ package frc.robot;
 public final class Constants {
   public static int portOne = 0;
   public static int portTwo = 1;
+  public static int elevatorMotorPort = 2;
+
   public static double deadZone = 0.05;
+
+  //max height for limit switch
+  public static double maxTopHeight = 1;
+  public static double maxBottomHeight = -1;
+
   public static int yAxis = 3;
   public static int leftXAxis = 0;
   public static int rightXAxis = 2;
+
+  //the set heights for each button
+  public static double AHeight = 0.25;
+  public static double BHeight = 0.5;
+  public static double XHeight = -0.25;
+  public static double YHeight = -0.5;
+
   public static class OperatorConstants {
     public static final int kDriverControllerPort = 0;
   }
