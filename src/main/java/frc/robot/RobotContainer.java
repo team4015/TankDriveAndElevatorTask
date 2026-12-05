@@ -60,11 +60,10 @@ public class RobotContainer {
     // Schedule `exampleMethodCommand` when the Xbox controller's B button is pressed,
     // cancelling on release.
     m_exampleSubsystem.setDefaultCommand(m_exampleSubsystem.exampleMethodCommand());
-    m_elevator.setDefaultCommand(m_exampleSubsystem.exampleMethodCommand());
-    m_exampleSubsystem.exampleMethodCommand();
+    m_elevator.setDefaultCommand(m_elevator.exampleMethodCommand());
 
-    //m_driverController.y().onTrue(m_exampleSubsystem.motorTestChange());  nope - Boxe
-    m_driverController.leftStick().whileTrue(m_exampleSubsystem.motorTest());
+    m_driverController.y().onTrue(m_exampleSubsystem.motorTestChange());  //nope - Boxe                
+    m_driverController.leftStick().whileTrue(m_exampleSubsystem.motorTest()); //fym nope? -Ryan
 
     //set predetermined heights
     m_driverController.a().onTrue(m_elevator.setHeight(Constants.AHeight));
