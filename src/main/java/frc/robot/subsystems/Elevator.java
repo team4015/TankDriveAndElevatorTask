@@ -32,10 +32,9 @@ public class Elevator extends SubsystemBase {
   //THE THINGETH WE HAVETH TO DO - BOXE NGUYEN
   private double height = 0;
 
-//Once we figure out how to get the command declaration working in RobotContainer, just paste this in there and we should be good. -Ryan
 public Command exampleMethodCommand() 
 {
-    return runEnd(
+    return run(
         () -> {
           //if the height is over maximum
           if(height > Constants.maxTopHeight)
@@ -49,10 +48,6 @@ public Command exampleMethodCommand()
           System.out.println("Command is running!"); //Debug line. Ignore. Will remove when task is done. -Ryan
 
           //the rest is yours ;) - Boxe
-        },
-        () -> 
-        {
-          elevatorMotor.set(0);
         }
     );
 }

@@ -13,6 +13,7 @@ package frc.robot;
  * constants are needed, to reduce verbosity.
  */
 public final class Constants {
+  //Note that WPIlib complains if two ports have the same value
   public static int portOne = 0;
   public static int portTwo = 1;
   public static int elevatorMotorPort = 2;
